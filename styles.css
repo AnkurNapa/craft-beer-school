@@ -1606,3 +1606,39 @@ header .navlinks a.nav-cta,header .navlinks a.nav-cta:hover{color:#fff!important
 header .navlinks a.nav-cta::after{display:none}
 .brand-logo{height:44px}
 @media (max-width:680px){.brand-logo{height:36px}}
+
+/* Page template rules (2 Dec 2026). 1: every section keeps the light tone of the hero.
+   2: one continuous background, no colour jumps or shadows between sections; a boundary is a thin soft line.
+   3: page titles are H1 (72/40), section titles H2 (36/28). */
+main>section,body>section,.abs-band,.okt-band,.fee-board,.home-paths,section.tint,section.sand,section.navy-sec,section.cta{background:var(--paper)!important;box-shadow:none!important}
+.abs-band,.okt-band,.fee-board{border:0!important}
+section+section{border-top:1px solid #efe9de}
+section.hero+section,.ticker+section{border-top:0}
+h1,.post-title,.display,.hero .display{font-size:72px;font-weight:800;line-height:1;letter-spacing:-.03em}
+@media (max-width:680px){h1,.post-title,.display,.hero .display{font-size:40px}}
+/* Home step 2: course paths */
+.path-card{display:flex;flex-direction:column;gap:.5rem;padding:1.6rem;border:1px solid var(--line);border-radius:16px;background:#fff}
+.path-card .ic{color:#9a5f08}
+.path-card .ic svg{width:28px;height:28px}
+.path-card h3{margin:0}
+.path-card p{margin:0;color:var(--ink-soft)}
+.path-list{list-style:none;margin:.6rem 0 0;padding:0;border-top:1px solid #efe9de}
+.path-list li{display:flex;justify-content:space-between;gap:.8rem;padding:.55rem 0;border-bottom:1px solid #efe9de}
+.path-list a{color:var(--ink);font-weight:500;text-decoration:none}
+.path-list a:hover{color:#9a5f08}
+.path-list b{color:#9a5f08;font-weight:800;white-space:nowrap}
+.path-from{margin-top:auto!important;padding-top:.6rem;font-size:14px}
+.path-from b{font-size:22px;color:var(--ink)}
+/* Footer: book strip, five columns, fees beside popular courses */
+footer.site{border-top:1px solid #efe9de;background:var(--paper)!important}
+.foot-book{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;padding-bottom:2.2rem;margin-bottom:2.4rem;border-bottom:1px solid #efe9de}
+.foot-book h3{margin:0 0 .3rem;color:var(--ink)}
+.foot-book p{margin:0;font-size:16px}
+.foot-grid{grid-template-columns:1.2fr 1.7fr 1fr 1fr 1.3fr}
+.foot-grid h4{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:0;text-transform:none}
+.foot-grid li{display:flex;justify-content:space-between;gap:.6rem;font-size:15px}
+.foot-fee{color:#9a5f08;font-weight:600;white-space:nowrap}
+.foot-bottom{font-family:var(--sans);font-size:14px;letter-spacing:0}
+.foot-bottom a{color:inherit}
+@media (max-width:980px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}

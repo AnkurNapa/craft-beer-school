@@ -238,7 +238,7 @@ def nav(active):
     <a href="index.html" class="brand" aria-label="Craft Beer School home"><img src="assets/logo.png" alt="Craft Beer School" class="brand-logo" width="118" height="146" /></a>
     <div class="navlinks" id="navlinks">
       {links}
-      <a href="{ENROLL_HREF}" class="nav-cta" data-cta="nav-contact">Contact Us</a>
+      <a href="{ENROLL_HREF}" class="nav-cta" data-cta="nav-contact">Book a course</a>
       <button type="button" class="nav-search-btn" aria-label="Search" aria-expanded="false" aria-controls="nav-search-bar"
         onclick="const b=document.getElementById('nav-search-bar');const o=b.classList.toggle('open');this.setAttribute('aria-expanded',o);if(o)b.querySelector('input').focus()">[[search]]</button>
     </div>
@@ -256,43 +256,54 @@ def nav(active):
 </div>"""
 
 
-FOOTER = """
+# Footer built on the same journey as the home page (2 Dec 2026): the last thing a visitor sees asks them
+# to book, shows popular courses with their fees and keeps every link on a page that exists.
+_FOOT_COURSES = [(starters_page.NAME, starters_page.SLUG, starters_page.FEE)] + [
+    (c["name"], pages_a.course_href(c["name"]), c["price"]) for c in pages_a.COURSE_DATA
+    if c["name"] in ("Brewing Fundamentals", "Advanced Brewing Science", "Sensory Evaluation", "Whisky Appreciation")]
+_FOOT_COURSE_LIS = "".join(f'<li><a href="{h}">{n}</a><span class="foot-fee">{f}</span></li>' for n, h, f in _FOOT_COURSES)
+FOOTER = f"""
 <footer class="site">
+  <div class="wrap foot-book">
+    <div><h3>Book your seat in the next batch.</h3><p>Small batches of up to 20, taught live by working brewers. We confirm your batch within 24 hours.</p></div>
+    <div class="cta-pair"><a href="__ENROLL__" class="btn btn-amber" data-cta="footer-book">Book a course</a><a href="__WA__" class="btn btn-ghost" target="_blank" rel="noopener" data-cta="footer-whatsapp-book">[[whatsapp]] Ask on WhatsApp</a></div>
+  </div>
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a href="index.html" aria-label="Craft Beer School home"><img src="assets/logo.png" alt="Craft Beer School" class="foot-logo" width="118" height="146" /></a>
-      <p>India's trusted online and in-person beer school. Grain to glass and beyond, brewing, tasting, branding and the business of beer.</p>
+      <p>India's online and in-person beer school. Brewing, tasting, branding and the business of beer, live online and in Pune, Delhi, Gurugram and Bengaluru.</p>
     </div>
-    <div><h4>Learn</h4><ul>
-      <li><a href="courses.html">Courses</a></li>
-      <li><a href="resources.html">Resources</a></li>
-      <li><a href="style-library.html">Style Library</a></li>
-      <li><a href="prospectus.html" data-cta="footer-prospectus">Prospectus</a></li>
-      <li><a href="academic-calendar.html">Academic calendar</a></li>
-      <li><a href="blog.html">Blog</a></li>
+    <div><h4>Popular courses</h4><ul>
+      {_FOOT_COURSE_LIS}
+      <li><a href="courses.html" class="link-arrow">All courses and fees</a></li>
+    </ul></div>
+    <div><h4>Knowledge Hub</h4><ul>
+      <li><a href="blog.html">Guides and blog</a></li>
+      <li><a href="style-library.html">Beer style library</a></li>
+      <li><a href="brewing-glossary.html">Brewing glossary</a></li>
+      <li><a href="resources.html">Free resources</a></li>
       <li><a href="podcast.html">Podcast</a></li>
-      <li><a href="youtube.html">YouTube</a></li>
-      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="youtube.html">YouTube lessons</a></li>
     </ul></div>
     <div><h4>School</h4><ul>
       <li><a href="about.html">About us</a></li>
-      <li><a href="for-companies.html">Corporate services</a></li>
-      <li><a href="corporate-brochure.html" data-cta="footer-brochure">Corporate brochure</a></li>
-      <li><a href="advertise.html" data-cta="footer-advertise">Advertise with us</a></li>
       <li><a href="careers.html">Careers and mentors</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="__ENROLL__" data-cta="footer-enroll">Enrol</a></li>
+      <li><a href="for-companies.html">Services for companies</a></li>
+      <li><a href="prospectus.html" data-cta="footer-prospectus">Prospectus</a></li>
+      <li><a href="academic-calendar.html">Academic calendar</a></li>
+      <li><a href="faq.html">FAQ</a></li>
     </ul></div>
     <div><h4>Contact</h4><ul>
       <li><a href="__WA__" target="_blank" rel="noopener" data-cta="footer-whatsapp">WhatsApp us</a></li>
       <li><a href="tel:+919820925347">+91 98209 25347</a></li>
       <li><a href="tel:+919082256507">+91 90822 56507</a></li>
       <li><a href="mailto:__EMAIL__" data-cta="footer-email">__EMAIL__</a></li>
-      <li><a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a> · <a href="image-credits.html">Image credits</a></li>
+      <li><a href="contact.html">Contact page</a></li>
     </ul></div>
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 Craft Beer School. All rights reserved.</span>
+    <span><a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a> · <a href="image-credits.html">Image credits</a> · <a href="corporate-brochure.html" data-cta="footer-brochure">Corporate brochure</a> · <a href="advertise.html" data-cta="footer-advertise">Advertise</a></span>
     <span>Drink knowledge responsibly.</span>
   </div>
 </footer>"""
@@ -606,6 +617,11 @@ for _slug, _anchor, _cta in [("index.html", '<section class="hero">', "home-star
     assert _anchor in _b, f"{_slug}: no anchor for the Beer for Starters band"
     _abs = abs_band.HOME_BAND.replace("home-abs", _cta.replace("starters", "abs"))
     PAGES[_slug] = (_t, _d, _a, _b.replace(_anchor, _abs + starters_page.HOME_BAND.replace("home-starters", _cta) + _anchor, 1))
+# Home step 2 of the user journeys: one card per visitor with courses and fees (home_paths.py).
+import home_paths
+_t, _d, _a, _b = PAGES["index.html"]
+assert "<!--HOME-PATHS-->" in _b, "index.html: no slot for the course paths"
+PAGES["index.html"] = (_t, _d, _a, _b.replace("<!--HOME-PATHS-->", home_paths.section(), 1))
 # The home brewing course joins the online grid on courses.html (the page shuffles the cards on load).
 _t, _d, _a, _b = PAGES["courses.html"]
 _grid = '<section class="cf-group" id="online">'

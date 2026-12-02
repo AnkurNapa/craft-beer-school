@@ -68,7 +68,7 @@ def course(no, tag, dur, name, blurb, items, price, ph):
     <p>{blurb}</p>
     <ul>{lis}</ul>
     <a href="{course_href(name)}" class="link-arrow" data-cta="course-syllabus">Full syllabus</a>
-    <div class="foot"><span class="price">{price}</span><a href="{enroll_href(name)}" class="btn btn-ghost" style="padding:.55rem 1.1rem" data-cta="course-enroll" aria-label="Enrol in {name}">Enrol</a></div>
+    <div class="foot"><span class="price">{price}</span><a href="{enroll_href(name)}" class="btn btn-ghost" style="padding:.55rem 1.1rem" data-cta="course-enroll" aria-label="Book a seat in {name}">Book a seat</a></div>
   </div>
 </article>"""
 
@@ -214,11 +214,11 @@ def fee_board():
     <div class="reveal">
       <span class="eyebrow">Course fees</span>
       <h2>Every course fee, up front.</h2>
-      <p class="lead">Pick a course and send the form. We call you back within 24 hours with the next batch dates.</p>
+      <p class="lead">Pick a course, book your seat and we call you within 24 hours to confirm your batch.</p>
       <ul class="fee-list">{rows}</ul>
     </div>
-    <form class="form-card reveal" data-formspree data-thanks="Cheers! We'll call you within 24 hours with the next batch dates.">
-      <h3 style="margin-bottom:1.1rem">Get batch dates and fees</h3>
+    <form class="form-card reveal" data-formspree data-thanks="Cheers! Your seat request is in. We'll call you within 24 hours to confirm your batch.">
+      <h3 style="margin-bottom:1.1rem">Book your seat</h3>
       <input type="hidden" name="_subject" value="Home page fee enquiry, Craft Beer School" />
       <div class="field"><label>Interested in</label>
         <select name="course" required><option value="">Select a course</option>{opts}<option>Not sure yet</option></select>
@@ -230,7 +230,7 @@ def fee_board():
       </div>
       <div class="field"><label>Email</label><input type="email" name="email" required autocomplete="email" placeholder="you@email.com" /></div>
       <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <button class="btn btn-amber" type="submit" data-cta="home-fee-form">Send my enquiry</button><a class="btn btn-wa" href="__WA__" target="_blank" rel="noopener" data-cta="home-fee-whatsapp">[[whatsapp]] WhatsApp instead</a>
+      <button class="btn btn-amber" type="submit" data-cta="home-fee-form">Book my seat</button><a class="btn btn-wa" href="__WA__" target="_blank" rel="noopener" data-cta="home-fee-whatsapp">[[whatsapp]] WhatsApp instead</a>
       <p class="form-msg" role="status" aria-live="polite" style="display:none;margin-top:.9rem;font-size:.85rem;font-weight:600"></p>
     </form>
   </div>
@@ -350,7 +350,7 @@ HOME = f"""{OKT}
       <h1 class="display">Brew like<br>you <span class="script">mean it.</span></h1>
       <p class="lead">India's trusted beer school. We teach everything inside and outside the bottle: brewing, tasting, branding and the business of beer. Now we teach spirits, AI for breweries and the drinks beyond beer too. Live online sessions, guided tastings and hands-on days in Pune, Delhi, Gurugram and Bengaluru.</p>
       <div class="hero-cta">
-        <a href="courses.html" class="btn btn-amber">Explore courses [[arrow-right]]</a>
+        <a href="#paths" class="btn btn-amber" data-cta="hero-book">Find and book a course [[arrow-right]]</a>
         <a href="prospectus.html" class="btn btn-ghost" data-cta="hero-prospectus">Read the prospectus</a>
         <div class="sticker"><b>₹999</b><small>Intro session · all in</small></div>
       </div>
@@ -360,8 +360,6 @@ HOME = f"""{OKT}
     </div>
   </div>
 </section>
-
-
 <section style="padding-block:0">
   <div class="wrap">
     <div class="statband reveal">
@@ -372,8 +370,7 @@ HOME = f"""{OKT}
     </div>
   </div>
 </section>
-{fee_board()}
-
+<!--HOME-PATHS-->
 <section>
   <div class="wrap">
     <div class="sec-head">
@@ -385,9 +382,31 @@ HOME = f"""{OKT}
     <div style="margin-top:2rem"><a href="#tracks" class="link-arrow">See all {COURSE_COUNT_WORD} courses by track</a></div>
   </div>
 </section>
-{photos.band("band:brewhouse", "Copper brew kettles in a working brewhouse")}
+<section class="sand">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Student stories</span><h2>Students who have done it.</h2></div>
+    <div class="grid-3">
+      <blockquote class="quote reveal"><p>"I recently completed the Brewing Fundamentals course, hosted by Ankur and Chatty, and it was an outstanding experience."</p><div class="who"><span class="av">S</span><div><b>Sunil Prakash Rao</b><span>Singapore</span></div></div></blockquote>
+      <blockquote class="quote reveal"><p>"I'm from Ratnagiri, with an M.Sc. in Nutrition and Food Processing. Despite no prior brewing background, this online class made it click."</p><div class="who"><span class="av">P</span><div><b>Poorva Shinde</b><span>Ratnagiri</span></div></div></blockquote>
+      <blockquote class="quote reveal"><p>"This course told me about brewery safety practices, potential workplace hazards and the importance of maintaining a safe working environment during brewing operations. Anyone interested in brewing must know about workplace safety."</p><div class="who"><span class="av">A</span><div><b>Aditi Sharma</b><span>Pune</span></div></div></blockquote>
+      <blockquote class="quote reveal"><p>"Before this course, I thought beer was just beer. At Craft Beer School, I learned how to taste 3 commercial beers and trace every ingredient, from water and malt to hops and yeast. The hands-on sessions, the tasting sheets and the ingredient traceability made everything click. If you love beer and want to understand it properly, this is the place."</p><div class="who"><span class="av">A</span><div><b>Ashok Kumar V</b><span>Tamil Nadu</span></div></div></blockquote>
+      <blockquote class="quote reveal"><p>"I did the Brewing Fundamentals course and it was fantastic. Next I want to join the Advanced Brewing course."</p><div class="who"><span class="av">D</span><div><b>Devendra Nitin Dangat</b><span>Pune</span></div></div></blockquote>
+      <blockquote class="quote reveal"><p>"Attending the Certificate Course at Craft Beer School was an insightful and valuable learning experience. It deepened my understanding of the craft brewing industry, particularly brewery safety, hazard identification and operational practices. The course offered practical insights into CO₂ monitoring, oxygen cylinder handling, LOTO, HIRA, chemical safety, PPE and other essential industrial safety measures. Its emphasis on real-world applications over theory helped me appreciate the importance of safety, process awareness and operational discipline in brewing. I am grateful to the Craft Beer School team for this informative, industry-oriented experience. The course enriched my academic knowledge and strengthened my interest in brewing. I would highly recommend it to students and aspiring brewing professionals." <a href="beyond-the-beer-glass-what-i-learned-at-craft-beer-school.html" class="link-arrow" data-cta="home-story-samridhi">Read her story</a></p><div class="who"><span class="av">S</span><div><b>Samridhi Ojha</b><span>Pune</span></div></div></blockquote>
+    </div>
+  </div>
+</section>
+{fee_board()}
 {tracks_section()}
-{photos.band("band:hops", "Fresh hop cones on the bine")}
+<section class="navy-sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Why Craft Beer School</span><h2>Better beer education brews better beer.</h2></div>
+    <div class="features">
+      <div class="feature reveal" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><div class="ic">[[flask]]</div><h3 style="color:#fff">Small batches, big learning</h3><p style="color:rgba(255,255,255,.7)">Tiny cohorts so every question gets answered and every batch gets tasted.</p></div>
+      <div class="feature reveal" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><div class="ic">[[cap]]</div><h3 style="color:#fff">One-to-one mentorship</h3><p style="color:rgba(255,255,255,.7)">Learn directly from working brewers, sensory pros and founders.</p></div>
+      <div class="feature reveal" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><div class="ic">[[globe]]</div><h3 style="color:#fff">Learn anywhere</h3><p style="color:rgba(255,255,255,.7)">Flexible live online sessions you can join from any city, plus in-person workshops.</p></div>
+    </div>
+  </div>
+</section>
 <section class="navy-sec" id="companies">
   <div class="wrap split">
     <div class="prose-block reveal">
@@ -399,19 +418,6 @@ HOME = f"""{OKT}
     <ul class="checklist on-dark reveal"><li>Consultancy for beer, cider, spirits and wine, from start-up to new products</li><li>Corporate training for beverage GCCs</li><li>Hiring support for every function</li><li>Brand and digital marketing consultancy</li><li>Market entry into India for beer, ingredient and packaging companies</li><li>Digital transformation and AI</li></ul>
   </div>
 </section>
-{style_render.home_teaser()}
-
-<section class="navy-sec">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Why Craft Beer School</span><h2>Better beer education brews better beer.</h2></div>
-    <div class="features">
-      <div class="feature reveal" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><div class="ic">[[flask]]</div><h3 style="color:#fff">Small batches, big learning</h3><p style="color:rgba(255,255,255,.7)">Tiny cohorts so every question gets answered and every batch gets tasted.</p></div>
-      <div class="feature reveal" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><div class="ic">[[cap]]</div><h3 style="color:#fff">One-to-one mentorship</h3><p style="color:rgba(255,255,255,.7)">Learn directly from working brewers, sensory pros and founders.</p></div>
-      <div class="feature reveal" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><div class="ic">[[globe]]</div><h3 style="color:#fff">Learn anywhere</h3><p style="color:rgba(255,255,255,.7)">Flexible live online sessions you can join from any city, plus in-person workshops.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="tint">
   <div class="wrap split">
     <div class="split-media reveal"><div class="offset-img"><img src="assets/team1.jpg" alt="The Craft Beer School team" loading="lazy" /></div></div>
@@ -424,8 +430,7 @@ HOME = f"""{OKT}
     </div>
   </div>
 </section>
-
-{brew_floor.home_section()}
+{style_render.home_teaser()}
 <section>
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">The Journal · Blog and podcast</span><h2>Insights from the brewing world.</h2></div>
@@ -436,26 +441,13 @@ HOME = f"""{OKT}
     </div>
   </div>
 </section>
-
-<section class="sand">
-  <div class="wrap">
-    <div class="sec-head center"><span class="eyebrow">Beer Stories</span><h2>Spreading the cheer.</h2></div>
-    <div class="grid-3">
-      <blockquote class="quote reveal"><p>"I recently completed the Brewing Fundamentals course, hosted by Ankur and Chatty, and it was an outstanding experience."</p><div class="who"><span class="av">S</span><div><b>Sunil Prakash Rao</b><span>Singapore</span></div></div></blockquote>
-      <blockquote class="quote reveal"><p>"I'm from Ratnagiri, with an M.Sc. in Nutrition and Food Processing. Despite no prior brewing background, this online class made it click."</p><div class="who"><span class="av">P</span><div><b>Poorva Shinde</b><span>Ratnagiri</span></div></div></blockquote>
-      <blockquote class="quote reveal"><p>"This course told me about brewery safety practices, potential workplace hazards and the importance of maintaining a safe working environment during brewing operations. Anyone interested in brewing must know about workplace safety."</p><div class="who"><span class="av">A</span><div><b>Aditi Sharma</b><span>Pune</span></div></div></blockquote>
-      <blockquote class="quote reveal"><p>"Before this course, I thought beer was just beer. At Craft Beer School, I learned how to taste 3 commercial beers and trace every ingredient, from water and malt to hops and yeast. The hands-on sessions, the tasting sheets and the ingredient traceability made everything click. If you love beer and want to understand it properly, this is the place."</p><div class="who"><span class="av">A</span><div><b>Ashok Kumar V</b><span>Tamil Nadu</span></div></div></blockquote>
-      <blockquote class="quote reveal"><p>"I did the Brewing Fundamentals course and it was fantastic. Next I want to join the Advanced Brewing course."</p><div class="who"><span class="av">D</span><div><b>Devendra Nitin Dangat</b><span>Pune</span></div></div></blockquote>
-      <blockquote class="quote reveal"><p>"Attending the Certificate Course at Craft Beer School was an insightful and valuable learning experience. It deepened my understanding of the craft brewing industry, particularly brewery safety, hazard identification and operational practices. The course offered practical insights into CO₂ monitoring, oxygen cylinder handling, LOTO, HIRA, chemical safety, PPE and other essential industrial safety measures. Its emphasis on real-world applications over theory helped me appreciate the importance of safety, process awareness and operational discipline in brewing. I am grateful to the Craft Beer School team for this informative, industry-oriented experience. The course enriched my academic knowledge and strengthened my interest in brewing. I would highly recommend it to students and aspiring brewing professionals." <a href="beyond-the-beer-glass-what-i-learned-at-craft-beer-school.html" class="link-arrow" data-cta="home-story-samridhi">Read her story</a></p><div class="who"><span class="av">S</span><div><b>Samridhi Ojha</b><span>Pune</span></div></div></blockquote>
-    </div>
-  </div>
-</section>
-
+{brew_floor.home_section()}
 <section class="cta">
   <div class="wrap">
-    <h2>Join Craft Beer School and brew your future.</h2>
+    <h2>Book your seat in the next batch.</h2>
     <p>Open to beer lovers, professionals and future brewery founders, in India and across the world.</p>
-    <a href="contact.html#enroll" class="btn btn-amber" data-cta="enroll-now">Enrol now</a>
+    <div class="cta-pair" style="justify-content:center"><a href="contact.html#enroll" class="btn btn-amber" data-cta="enroll-now">Book a course</a><a href="#fees" class="btn btn-ghost" data-cta="cta-fees">See the fees</a></div>
+    <p style="margin-top:1rem"><a href="careers.html" class="link-arrow" data-cta="cta-careers">Looking for work in beer? See careers</a></p>
   </div>
 </section>
 """

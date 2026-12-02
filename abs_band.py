@@ -26,7 +26,7 @@ HOME_BAND = f"""
       <p style="margin:.8rem 0 0;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap"><span style="font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9a5f08">Course fee</span><span style="font-family:var(--head);font-weight:800;font-size:clamp(2rem,4vw,2.6rem);line-height:1;color:#2b1a0c">{FEE}</span></p>
     </div>
     <div style="display:flex;flex-direction:column;gap:.6rem">
-      <a href="{ENROL}" class="btn btn-amber" data-cta="home-abs">Enrol now [[arrow-right]]</a>
+      <a href="{ENROL}" class="btn btn-amber" data-cta="home-abs">Book your seat [[arrow-right]]</a>
       <a href="{SLUG}" class="link-arrow" data-cta="home-abs-syllabus">Full syllabus</a>
     </div>
   </div>
