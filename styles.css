@@ -1675,3 +1675,9 @@ footer.site{border-top:1px solid #efe9de;background:var(--paper)!important}
 .card .foot{flex-wrap:wrap;gap:.6rem 1.2rem}
 .card .foot .btn{white-space:nowrap}
 @media (max-width:680px){.card .foot:has(.btn+.link-arrow){flex-direction:column;align-items:flex-start}.card .foot:has(.btn+.link-arrow) .btn{width:100%;justify-content:center}}
+.fee-more{margin-top:.2rem}
+.fee-more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-weight:600;color:#9a5f08}
+.fee-more summary::-webkit-details-marker{display:none}
+.fee-more summary::after{content:"";width:.45em;height:.45em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-bottom:.2em}
+.fee-more[open] summary::after{transform:rotate(-135deg);margin:0 0 -.1em}
+.fee-more .fee-list{margin-top:.8rem}

@@ -202,12 +202,21 @@ COURSE_DATA = [
 ]
 
 
+FEE_BOARD_TOP = ["Brewing Fundamentals", "Advanced Brewing Science", "Brewery Business Management",
+                 "Sensory Evaluation", "Whisky Appreciation", "Craft Distilling"]
+
 def fee_board():
     """Home page: every course fee in one place, with the enquiry form beside it.
     Picking a course in the form shows its fee and the lead lands in the same store as contact.html."""
-    rows = "".join(
-        f'<li><a href="{course_href(c["name"])}" data-cta="home-fee-row">{c["name"]}</a>'
-        f'<span>{c["dur"]}</span><b>{c["price"]}</b></li>' for c in COURSE_DATA)
+    def row(c):
+        return (f'<li><a href="{course_href(c["name"])}" data-cta="home-fee-row">{c["name"]}</a>'
+                f'<span>{c["dur"]}</span><b>{c["price"]}</b></li>')
+    # Six popular courses show; the rest open on a tap, so the home page stays short.
+    top = [c for n in FEE_BOARD_TOP for c in COURSE_DATA if c["name"] == n]
+    rest = [c for c in COURSE_DATA if c not in top]
+    rows = "".join(row(c) for c in top)
+    more = (f'<details class="fee-more"><summary data-cta="home-fee-all">See all {len(COURSE_DATA)} course fees</summary>'
+            f'<ul class="fee-list">{"".join(row(c) for c in rest)}</ul></details>')
     opts = "".join(f"<option>{c['name']}</option>" for c in COURSE_DATA)
     return f"""<section class="fee-board" id="fees">
   <div class="wrap split" style="align-items:start">
@@ -216,6 +225,7 @@ def fee_board():
       <h2>Every course fee, up front.</h2>
       <p class="lead">Pick a course, book your seat and we call you within 24 hours to confirm your batch.</p>
       <ul class="fee-list">{rows}</ul>
+      {more}
     </div>
     <form class="form-card reveal" data-formspree data-thanks="Cheers! Your seat request is in. We'll call you within 24 hours to confirm your batch.">
       <h3 style="margin-bottom:1.1rem">Book your seat</h3>
