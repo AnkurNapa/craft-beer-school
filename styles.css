@@ -1554,3 +1554,55 @@ section.guides-head{padding-block:clamp(2rem,4vw,3.5rem) .5rem}
 .ac-month:hover{transform:none;box-shadow:none}
 .ac-chip{max-width:100%;white-space:normal}
 .ac-row span{min-width:0}
+
+/* Home page fee board: every course fee up front, with the enquiry form beside it */
+.fee-board{background:#fbf3e2;border-block:1px solid #ead9b8}
+.fee-list{list-style:none;margin:1.4rem 0 0;padding:0;columns:1;max-height:34rem;overflow:auto;border-top:1px solid #ead9b8}
+.fee-list li{display:grid;grid-template-columns:1fr auto auto;gap:.9rem;align-items:baseline;padding:.6rem .2rem;border-bottom:1px solid #ead9b8}
+.fee-list a{color:var(--navy);font-weight:600;text-decoration:none}
+.fee-list a:hover{color:#9a5f08}
+.fee-list span{font-size:.8rem;color:#7a6a55;white-space:nowrap}
+.fee-list b{font-family:var(--head);font-weight:800;font-size:1.25rem;color:#9a5f08;white-space:nowrap;min-width:5.5rem;text-align:right}
+.course-card .price{color:#9a5f08;font-size:2rem}
+.course-card .price::before{content:"Fee";display:block;font-family:var(--body,inherit);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a6a55}
+
+/* Type system (Ankur, 2 Dec 2026): one font, Inter, weights 400 500 600 800.
+   Desktop size first, mobile size where it changes. Later rules win, so this block stays last. */
+:root{--sf:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--ink:#1a1a18;--ink-soft:#5f5e5a}
+body{font-size:17px;font-weight:400;line-height:1.6;letter-spacing:0;color:var(--ink)}
+.display,.hero .display{font-size:72px;font-weight:800;line-height:1;letter-spacing:-.03em}
+h2,.sec-head h2{font-size:36px;font-weight:600;line-height:1.15;letter-spacing:-.02em}
+h3{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.lead,.hero .lead{font-size:20px;font-weight:400;line-height:1.5;color:var(--ink-soft);letter-spacing:0}
+.brand-logo{height:35px}
+.navlinks>a,.navlinks .nav-dd>a{font-size:16px;font-weight:500}
+.btn,.nav-cta,.form-card .btn{font-size:16px;font-weight:500;min-height:48px;border-radius:999px;letter-spacing:0}
+small,.post-meta,.crumbs,.cat,.course-dur,footer.site{font-size:14px;font-weight:400}
+.nav-cta{background:#2e3440;padding:0 1.4rem;display:inline-flex;align-items:center}
+.nav-cta:hover{background:#1a1a18}
+/* Search: icon only; a click opens a full-width bar under the menu */
+.nav-search-btn,.lang-switch summary{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;list-style:none}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary svg,.nav-search-btn svg{width:18px;height:18px}
+.nav-search-bar{display:none;border-top:1px solid var(--line);background:#fff;padding-block:.9rem}
+.nav-search-bar.open{display:block}
+.nav-search-bar .search-form{width:100%;max-width:none}
+.nav-search-bar .search-form input{width:100%;font-size:17px}
+@media (max-width:860px){
+  .navlinks>a,.navlinks .nav-dd>a{font-size:18px}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .display,.hero .display{font-size:40px}
+  h2,.sec-head h2{font-size:28px}
+  h3{font-size:20px}
+  .lead,.hero .lead{font-size:17px}
+  .brand-logo{height:30px}
+}
+.lang-switch summary{padding:0;font-size:0}
+.lang-switch summary::after{display:none}
+header .lang-switch nav{left:auto;right:0;font-size:14px}
+header .navlinks a.nav-cta,header .navlinks a.nav-cta:hover{color:#fff!important}
+header .navlinks a.nav-cta::after{display:none}
+.brand-logo{height:44px}
+@media (max-width:680px){.brand-logo{height:36px}}

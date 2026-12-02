@@ -47,6 +47,7 @@ ICONS = {
     "wine": '<path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/>',
     "flask": '<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>',
     "cap": '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+    "search": '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
     "globe": '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
     "award": '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
     "briefcase": '<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
@@ -151,10 +152,16 @@ NAV_ITEMS = [
             ("Study book, ₹1,999", "brewing-fundamentals-and-beer-crosswords-bundle.html"),
             ("WSET exam prep", "courses.html?type=exam"),
             ("Academic calendar 2027", "academic-calendar.html"),
-            ("Prospectus", "prospectus.html")]),
+            ("Prospectus", "prospectus.html")])]),
+    # Menu laid out like the agreed sitemap (Ankur, 2 Dec 2026): no Home item, Services opens on hover,
+    # Knowledge Hub holds learning and Find, About us and Careers are plain links, Contact Us is the button.
+    ("Services", "for-companies.html", {"companies"}, [
         ("For companies", [
-            ("Corporate training", "for-companies.html")])]),
-    ("Learn", "blog.html", {"blog", "styles", "resources", "podcast"}, [
+            ("Corporate training", "for-companies.html"),
+            ("Brand consultancy", "brand-consultancy.html"),
+            ("Corporate brochure", "corporate-brochure.html"),
+            ("Advertise with us", "advertise.html")])]),
+    ("Knowledge Hub", "blog.html", {"blog", "styles", "resources", "podcast", "breweries"}, [
         ("Explore learning", [
             ("Guides and blog", "blog.html"),
             ("Beer style library", "style-library.html"),
@@ -167,18 +174,12 @@ NAV_ITEMS = [
         ("Ingredients", [
             ("Yeast strains", "yeast-strains-guide.html"),
             ("Hop varieties", "hops-guide.html"),
-            ("Malts", "malt-guide.html")])]),
-    ("Find", "breweries.html", {"breweries"}, [
+            ("Malts", "malt-guide.html")]),
         ("Explore India", [
             ("Brewery directory", "breweries.html"),
             ("Brewery hopping trails", "brewery-hopping-india.html")])]),
-    ("About", "about.html", {"about", "careers"}, [
-        ("The school", [
-            ("About us", "about.html"),
-            ("Careers", "careers.html"),
-            ("FAQ", "faq.html")]),
-        ("Mentors", [(m["name"], m["slug"]) for m in mentors.MENTORS])]),
-    ("Contact", "contact.html", {"contact"}, None),
+    ("About us", "about.html", {"about"}, None),
+    ("Careers", "careers.html", {"careers"}, None),
 ]
 
 # The top strip carries one line: the WhatsApp community, free to join until January 2027
@@ -237,11 +238,13 @@ def nav(active):
     <a href="index.html" class="brand" aria-label="Craft Beer School home"><img src="assets/logo.png" alt="Craft Beer School" class="brand-logo" width="118" height="146" /></a>
     <div class="navlinks" id="navlinks">
       {links}
-      {discover.SEARCH_FORM}
-      <a href="{ENROLL_HREF}" class="nav-cta" data-cta="nav-enroll">Enrol</a>
+      <a href="{ENROLL_HREF}" class="nav-cta" data-cta="nav-contact">Contact Us</a>
+      <button type="button" class="nav-search-btn" aria-label="Search" aria-expanded="false" aria-controls="nav-search-bar"
+        onclick="const b=document.getElementById('nav-search-bar');const o=b.classList.toggle('open');this.setAttribute('aria-expanded',o);if(o)b.querySelector('input').focus()">[[search]]</button>
     </div>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="navlinks" onclick="const n=document.getElementById('navlinks');const o=n.classList.toggle('open');if(o)n.style.maxHeight=(innerHeight-n.getBoundingClientRect().top)+'px';this.setAttribute('aria-expanded',o)">[[menu]]</button>
   </nav>
+  <div class="nav-search-bar" id="nav-search-bar"><div class="wrap">{discover.SEARCH_FORM}</div></div>
 </header>
 {course_ticker()}
 {MOBILE_SEARCH if active == "home" else ""}
@@ -491,7 +494,7 @@ def page(slug, title, desc, active, body):
 {seo.head_meta(slug, title, desc)}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="styles.css?v={CSS_VERSION}" />
 {seo.jsonld(slug, title, desc)}
 {ga_tag()}
@@ -686,7 +689,5 @@ def main():
 
 if __name__ == "__main__":
     main()
-    # Hindi, Marathi, Telugu, Kannada, Malayalam and Nepali pages, regenerated from the English
-    # build and the translation memories in content/i18n/.
-    import i18n
-    i18n.build()
+    # English only from 2 Dec 2026 (Ankur's request). i18n.py and content/i18n/ are kept so the
+    # Hindi, Marathi, Telugu, Kannada, Malayalam and Nepali pages can come back with i18n.build().
