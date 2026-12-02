@@ -201,6 +201,41 @@ COURSE_DATA = [
          price="₹32,500", amount="32500"),
 ]
 
+
+def fee_board():
+    """Home page: every course fee in one place, with the enquiry form beside it.
+    Picking a course in the form shows its fee and the lead lands in the same store as contact.html."""
+    rows = "".join(
+        f'<li><a href="{course_href(c["name"])}" data-cta="home-fee-row">{c["name"]}</a>'
+        f'<span>{c["dur"]}</span><b>{c["price"]}</b></li>' for c in COURSE_DATA)
+    opts = "".join(f"<option>{c['name']}</option>" for c in COURSE_DATA)
+    return f"""<section class="fee-board" id="fees">
+  <div class="wrap split" style="align-items:start">
+    <div class="reveal">
+      <span class="eyebrow">Course fees</span>
+      <h2>Every course fee, up front.</h2>
+      <p class="lead">Pick a course and send the form. We call you back within 24 hours with the next batch dates.</p>
+      <ul class="fee-list">{rows}</ul>
+    </div>
+    <form class="form-card reveal" data-formspree data-thanks="Cheers! We'll call you within 24 hours with the next batch dates.">
+      <h3 style="margin-bottom:1.1rem">Get batch dates and fees</h3>
+      <input type="hidden" name="_subject" value="Home page fee enquiry, Craft Beer School" />
+      <div class="field"><label>Interested in</label>
+        <select name="course" required><option value="">Select a course</option>{opts}<option>Not sure yet</option></select>
+        <p class="course-fee" aria-live="polite" style="display:none;margin:.5rem 0 0;font-size:1.25rem;font-weight:800;color:#9a5f08"></p>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Name</label><input name="name" required autocomplete="name" placeholder="Your name" /></div>
+        <div class="field"><label>Phone</label><input name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+91" /></div>
+      </div>
+      <div class="field"><label>Email</label><input type="email" name="email" required autocomplete="email" placeholder="you@email.com" /></div>
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn btn-amber" type="submit" data-cta="home-fee-form">Send my enquiry</button><a class="btn btn-wa" href="__WA__" target="_blank" rel="noopener" data-cta="home-fee-whatsapp">[[whatsapp]] WhatsApp instead</a>
+      <p class="form-msg" role="status" aria-live="polite" style="display:none;margin-top:.9rem;font-size:.85rem;font-weight:600"></p>
+    </form>
+  </div>
+</section>"""
+
 COURSE_CARDS = [
     course(c["no"], c["tag"], c["dur"], c["name"], c["blurb"], c["items"], c["price"], "")
     for c in COURSE_DATA
@@ -337,6 +372,7 @@ HOME = f"""{OKT}
     </div>
   </div>
 </section>
+{fee_board()}
 
 <section>
   <div class="wrap">
@@ -410,6 +446,7 @@ HOME = f"""{OKT}
       <blockquote class="quote reveal"><p>"This course told me about brewery safety practices, potential workplace hazards and the importance of maintaining a safe working environment during brewing operations. Anyone interested in brewing must know about workplace safety."</p><div class="who"><span class="av">A</span><div><b>Aditi Sharma</b><span>Pune</span></div></div></blockquote>
       <blockquote class="quote reveal"><p>"Before this course, I thought beer was just beer. At Craft Beer School, I learned how to taste 3 commercial beers and trace every ingredient, from water and malt to hops and yeast. The hands-on sessions, the tasting sheets and the ingredient traceability made everything click. If you love beer and want to understand it properly, this is the place."</p><div class="who"><span class="av">A</span><div><b>Ashok Kumar V</b><span>Tamil Nadu</span></div></div></blockquote>
       <blockquote class="quote reveal"><p>"I did the Brewing Fundamentals course and it was fantastic. Next I want to join the Advanced Brewing course."</p><div class="who"><span class="av">D</span><div><b>Devendra Nitin Dangat</b><span>Pune</span></div></div></blockquote>
+      <blockquote class="quote reveal"><p>"Attending the Certificate Course at Craft Beer School was an insightful and valuable learning experience. It deepened my understanding of the craft brewing industry, particularly brewery safety, hazard identification and operational practices. The course offered practical insights into CO₂ monitoring, oxygen cylinder handling, LOTO, HIRA, chemical safety, PPE and other essential industrial safety measures. Its emphasis on real-world applications over theory helped me appreciate the importance of safety, process awareness and operational discipline in brewing. I am grateful to the Craft Beer School team for this informative, industry-oriented experience. The course enriched my academic knowledge and strengthened my interest in brewing. I would highly recommend it to students and aspiring brewing professionals." <a href="beyond-the-beer-glass-what-i-learned-at-craft-beer-school.html" class="link-arrow" data-cta="home-story-samridhi">Read her story</a></p><div class="who"><span class="av">S</span><div><b>Samridhi Ojha</b><span>Pune</span></div></div></blockquote>
     </div>
   </div>
 </section>

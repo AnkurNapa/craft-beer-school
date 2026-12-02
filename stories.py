@@ -141,5 +141,101 @@ Gopal Joshi's story.</blockquote>"""),
     related=["become-a-brewer-india", "homebrewer-to-pro-brewer", "jobs-in-a-brewery"],
 )
 
+
+SAMRIDHI_OJHA_BEYOND_GLASS = dict(
+    slug="beyond-the-beer-glass-what-i-learned-at-craft-beer-school",
+    cat="Stories",
+    h1="Beyond the beer glass: what I learned about the brewing industry at Craft Beer School",
+    title="Beyond the Beer Glass: A Student's View | Craft Beer School",
+    desc="Food technologist Samridhi Ojha on what a Craft Beer School certificate course "
+         "taught her about brewery safety, chemicals and operations.",
+    teaser="A food technologist goes looking for fermentation and finds CO₂ sensors, "
+           "LOTO, HIRA and the chemistry of a clean brewery.",
+    standfirst="A participant's perspective on brewery operations, safety and practical learning.",
+    read="5 min", updated="2026-12-02", updated_label="December 2026",
+    author=dict(name="Samridhi Ojha",
+                role="Food technologist, R&amp;D and new product development. Craft Beer School student, Pune"),
+    sections=[
+        ("More happens behind the scenes than most of us realise", """
+<p>When we think about beer, we usually think about its taste, aroma, ingredients or
+perhaps the brewing process itself. But there is a lot more happening behind the scenes
+than most of us realise. A brewery is not just a place where beer is made; it is an
+environment where science, technology, people and processes come together.</p>
+<p>Coming from a Food Technology background, I have always been interested in
+understanding how the food and beverage industry works beyond what we learn in
+textbooks. This curiosity led me to attend a Certificate Course at Craft Beer School,
+and it turned out to be a genuinely interesting learning experience.</p>
+<p>What I particularly liked about the course was that it introduced us to aspects of
+brewery operations that are easy to overlook when we talk about brewing.</p>"""),
+        ("There is more to brewing than fermentation", """
+<p>Fermentation is undoubtedly one of the most fascinating parts of brewing. However,
+understanding the brewing industry also means understanding everything that happens
+around it.</p>
+<p>One of the things that stood out to me was the importance of safety in brewery
+operations. We often discuss quality control, hygiene and process optimisation in Food
+Technology, but industrial safety deserves just as much attention.</p>
+<p>For instance, CO₂ is an essential part of brewing and beverage operations. It is
+used in carbonation and several other processes, but its accumulation in enclosed spaces
+can be extremely dangerous. Learning about CO₂ sensors and the importance of
+monitoring gas levels made me realise how something so routinely used in a brewery can
+also become a serious workplace hazard.</p>
+<p>The discussion around oxygen cylinders and the precautions required during handling
+was equally interesting.</p>"""),
+        ("The chemistry behind a clean brewery", """
+<p>Another aspect I found particularly relevant to my academic background was chemical
+safety.</p>
+<p>Cleaning and sanitation are unavoidable parts of brewery operations. Chemicals such as
+caustic soda, phosphoric acid, nitric acid and peracetic acid are used in industrial
+cleaning and sanitation, but handling them requires proper knowledge and precautions.</p>
+<p>It was interesting to understand the safety considerations associated with these
+chemicals and the importance of using appropriate PPE.</p>
+<p>It also made me think about how closely sanitation, chemical handling and food safety
+are connected. Maintaining a hygienic production environment is important, but ensuring
+that the people responsible for maintaining it are safe is equally important.</p>"""),
+        ("Small safety practices can make a big difference", """
+<p>Some of my other takeaways included understanding HIRA (Hazard Identification and
+Risk Assessment) and LOTO (Lockout-Tagout). These are important practices for
+identifying workplace hazards and ensuring equipment is safely isolated before
+maintenance.</p>
+<p>We also discussed thermographic stickers, dust aspiration systems, PPE and safety
+signage.</p>
+<p>While these may seem like small operational details, they play an important role in
+preventing accidents and maintaining a safe working environment.</p>
+<p>I found it particularly interesting that brewery safety is not dependent on one
+precaution or one piece of equipment. It is a combination of awareness, appropriate
+infrastructure, standard operating procedures and responsible practices followed by
+everyone working in the facility.</p>"""),
+        ("Connecting classroom knowledge with the industry", """
+<p>As a Food Technology student, I found this experience valuable because it helped me
+look at brewing from a slightly different perspective.</p>
+<p>We study microbiology, chemistry, fermentation, food safety and quality management as
+individual subjects. But in an actual industrial setting, all these areas are
+interconnected.</p>
+<p>A brewery requires people who understand not only the science behind fermentation but
+also equipment, sanitation, process safety and day-to-day operations.</p>
+<p>That is something I took away from this course. It gave me a better appreciation of
+the practical knowledge required to work in the brewing and beverage industry.</p>"""),
+        ("A worthwhile learning experience", """
+<p>I particularly appreciated the opportunity to explore the less-discussed side of
+brewing. The experience made me more curious about brewery operations and encouraged me
+to learn more about the technical aspects of the beverage industry.</p>
+<p>Craft Beer School provided an opportunity to look beyond the finished product and
+understand some of the processes, precautions and responsibilities involved in making
+it.</p>
+<p>For anyone interested in brewing, fermentation or beverage technology, or simply curious
+about what goes on inside a brewery, I think understanding these fundamentals is a great
+place to start.</p>
+<p>I came away with a simple but important realisation: brewing is as much about
+understanding the science and managing the process as it is about creating a good beer.
+And perhaps that is what makes the industry so interesting in the first place.</p>"""),
+    ],
+    faqs=[],
+    cta=dict(title="Want to see the side of brewing most people miss?",
+             body="Safety in Brewing covers CO₂, cleaning chemicals, LOTO, HIRA and PPE "
+                  "in the way a working brewery handles them.",
+             href="safety-in-brewing-course.html", label="See the course"),
+    related=["brewery-safety-culture", "co2-in-the-brewery", "caustic-acid-and-peracetic-acid-in-brewery-cleaning"],
+)
+
 # Gopal Joshi story unpublished 2026-09-30; add it back here to republish.
-STORIES = []
+STORIES = [SAMRIDHI_OJHA_BEYOND_GLASS]
