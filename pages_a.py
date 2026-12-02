@@ -348,11 +348,10 @@ HOME = f"""{OKT}
     <div class="hero-copy reveal">
       <span class="eyebrow">India · Online and in person</span>
       <h1 class="display">Brew like<br>you <span class="script">mean it.</span></h1>
-      <p class="lead">India's trusted beer school. We teach everything inside and outside the bottle: brewing, tasting, branding and the business of beer. Now we teach spirits, AI for breweries and the drinks beyond beer too. Live online sessions, guided tastings and hands-on days in Pune, Delhi, Gurugram and Bengaluru.</p>
+      <p class="lead">For beer lovers, future brewers and drinks businesses. Live online classes and hands-on days in Pune, Delhi, Gurugram and Bengaluru, taught by working brewers in batches of up to 20.</p>
       <div class="hero-cta">
         <a href="#paths" class="btn btn-amber" data-cta="hero-book">Find and book a course [[arrow-right]]</a>
         <a href="prospectus.html" class="btn btn-ghost" data-cta="hero-prospectus">Read the prospectus</a>
-        <div class="sticker"><b>₹999</b><small>Intro session · all in</small></div>
       </div>
     </div>
     <div class="hero-media reveal">
@@ -391,7 +390,7 @@ HOME = f"""{OKT}
       <blockquote class="quote reveal"><p>"This course told me about brewery safety practices, potential workplace hazards and the importance of maintaining a safe working environment during brewing operations. Anyone interested in brewing must know about workplace safety."</p><div class="who"><span class="av">A</span><div><b>Aditi Sharma</b><span>Pune</span></div></div></blockquote>
       <blockquote class="quote reveal"><p>"Before this course, I thought beer was just beer. At Craft Beer School, I learned how to taste 3 commercial beers and trace every ingredient, from water and malt to hops and yeast. The hands-on sessions, the tasting sheets and the ingredient traceability made everything click. If you love beer and want to understand it properly, this is the place."</p><div class="who"><span class="av">A</span><div><b>Ashok Kumar V</b><span>Tamil Nadu</span></div></div></blockquote>
       <blockquote class="quote reveal"><p>"I did the Brewing Fundamentals course and it was fantastic. Next I want to join the Advanced Brewing course."</p><div class="who"><span class="av">D</span><div><b>Devendra Nitin Dangat</b><span>Pune</span></div></div></blockquote>
-      <blockquote class="quote reveal"><p>"Attending the Certificate Course at Craft Beer School was an insightful and valuable learning experience. It deepened my understanding of the craft brewing industry, particularly brewery safety, hazard identification and operational practices. The course offered practical insights into CO₂ monitoring, oxygen cylinder handling, LOTO, HIRA, chemical safety, PPE and other essential industrial safety measures. Its emphasis on real-world applications over theory helped me appreciate the importance of safety, process awareness and operational discipline in brewing. I am grateful to the Craft Beer School team for this informative, industry-oriented experience. The course enriched my academic knowledge and strengthened my interest in brewing. I would highly recommend it to students and aspiring brewing professionals." <a href="beyond-the-beer-glass-what-i-learned-at-craft-beer-school.html" class="link-arrow" data-cta="home-story-samridhi">Read her story</a></p><div class="who"><span class="av">S</span><div><b>Samridhi Ojha</b><span>Pune</span></div></div></blockquote>
+      <blockquote class="quote reveal"><p>"Attending the Certificate Course at Craft Beer School was an insightful and valuable learning experience. It deepened my understanding of the craft brewing industry, particularly brewery safety, hazard identification and operational practices." <a href="beyond-the-beer-glass-what-i-learned-at-craft-beer-school.html" class="link-arrow" data-cta="home-story-samridhi">Read her story</a></p><div class="who"><span class="av">S</span><div><b>Samridhi Ojha</b><span>Pune</span></div></div></blockquote>
     </div>
   </div>
 </section>

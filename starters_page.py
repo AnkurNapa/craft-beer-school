@@ -94,7 +94,7 @@ def render():
       <p class="bfs-price">{FEE}</p>
       <p style="margin:0">for the full hour, online.</p>
       <span class="bfs-hamper">A Happy Hour Hamper awaits our first batch.</span>
-      <div class="cta-pair" style="margin-top:1.4rem"><a href="{ENROL}" class="btn btn-amber" data-cta="starters-hero-enroll">Enrol for {FEE} [[arrow-right]]</a></div>
+      <div class="cta-pair" style="margin-top:1.4rem"><a href="{ENROL}" class="btn btn-amber" data-cta="starters-hero-enroll">Book for {FEE} [[arrow-right]]</a></div>
     </div>
     <img src="assets/beer-for-starters.jpg" width="1080" height="1080" loading="eager" fetchpriority="high"
          alt="Beer for Starters poster: a tasting tray of four beers from pale to dark, a one-hour online course for ₹199">
@@ -133,7 +133,7 @@ def render():
   </div>
 </section>
 
-<section class="cta"><div class="wrap"><h2>One hour. {FEE}. A lot more to talk about.</h2><p>Enrol now and we send you the session details. We reply within 24 hours.</p><div class="cta-pair" style="justify-content:center">{_ctas(COURSE, "bottom")}</div></div></section>
+<section class="cta"><div class="wrap"><h2>One hour. {FEE}. A lot more to talk about.</h2><p>Book your seat and we send you the session details. We reply within 24 hours.</p><div class="cta-pair" style="justify-content:center">{_ctas(COURSE, "bottom")}</div></div></section>
 """
 
 
@@ -175,7 +175,7 @@ HOME_BAND = f"""
 
 OFFER = dict(key="starters",
              banner=f"New: {NAME}, a one-hour online beer course for {FEE}.",
-             link="Enrol now",
+             link="Book now",
              article=SLUG,
              title=f"New to beer? Start with one hour for {FEE}",
              body="What beer is, how it is made, lager versus ale and how to taste it. Online, no prior knowledge needed.",

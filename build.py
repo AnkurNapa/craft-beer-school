@@ -15,7 +15,6 @@ from urllib.parse import quote
 import article_render
 import course_pages
 import inperson_pages
-import starters_page
 import home_brew_page
 import abs_band
 import enquiry
@@ -251,14 +250,14 @@ def nav(active):
 <p class="device-note" id="device-note" hidden>Best on a laptop or desktop: the maps, filters and tables have more room there. <button type="button" aria-label="Dismiss" onclick="this.parentNode.hidden=true;try{{localStorage.setItem('cbs-device-note','1')}}catch(e){{}}">&times;</button></p>
 <script>try{{if(innerWidth<860&&!localStorage.getItem('cbs-device-note'))document.getElementById('device-note').hidden=false}}catch(e){{}}</script>
 <div class="mobile-cta">
-  <a class="btn btn-amber" href="{ENROLL_HREF}" data-cta="mobile-enroll">Enrol now</a>
+  <a class="btn btn-amber" href="{ENROLL_HREF}" data-cta="mobile-enroll">Book a seat</a>
   <a class="btn btn-wa" href="{whatsapp_href()}" target="_blank" rel="noopener" data-cta="mobile-whatsapp">[[whatsapp]] WhatsApp</a>
 </div>"""
 
 
 # Footer built on the same journey as the home page (2 Dec 2026): the last thing a visitor sees asks them
 # to book, shows popular courses with their fees and keeps every link on a page that exists.
-_FOOT_COURSES = [(starters_page.NAME, starters_page.SLUG, starters_page.FEE)] + [
+_FOOT_COURSES = [
     (c["name"], pages_a.course_href(c["name"]), c["price"]) for c in pages_a.COURSE_DATA
     if c["name"] in ("Brewing Fundamentals", "Advanced Brewing Science", "Sensory Evaluation", "Whisky Appreciation")]
 _FOOT_COURSE_LIS = "".join(f'<li><a href="{h}">{n}</a><span class="foot-fee">{f}</span></li>' for n, h, f in _FOOT_COURSES)
@@ -607,16 +606,16 @@ PAGES = {
 
 PAGES.update(course_pages.pages())
 PAGES.update(inperson_pages.pages())
-PAGES.update(starters_page.pages())
+# Beer for Starters (₹199) withdrawn 2 Dec 2026; its old URL redirects to courses.html.
 PAGES.update(home_brew_page.pages())
 PAGES.update(calendar_page.pages())
-# Beer for Starters band on the home page and above the first course group.
+# Advanced Brewing Science band on the home page and above the first course group.
 for _slug, _anchor, _cta in [("index.html", '<section class="hero">', "home-starters"),
                              ("courses.html", '<section class="tint cf-group"', "courses-starters")]:
     _t, _d, _a, _b = PAGES[_slug]
     assert _anchor in _b, f"{_slug}: no anchor for the Beer for Starters band"
     _abs = abs_band.HOME_BAND.replace("home-abs", _cta.replace("starters", "abs"))
-    PAGES[_slug] = (_t, _d, _a, _b.replace(_anchor, _abs + starters_page.HOME_BAND.replace("home-starters", _cta) + _anchor, 1))
+    PAGES[_slug] = (_t, _d, _a, _b.replace(_anchor, _abs + _anchor, 1))
 # Home step 2 of the user journeys: one card per visitor with courses and fees (home_paths.py).
 import home_paths
 _t, _d, _a, _b = PAGES["index.html"]

@@ -43,7 +43,7 @@ NOT_INCLUDED = ["Home brewing equipment and ingredients, bought from the list we
 def _ctas(tag):
     pdf = (f'<a href="{PDF}" class="btn btn-ghost" download data-cta="homebrew-{tag}-syllabus">Download syllabus</a>'
            if tag != "bottom" else "")  # the ghost button vanishes on the dark CTA band
-    return (f'<a href="{ENROL}" class="btn btn-amber" data-cta="homebrew-{tag}-enroll">Enrol now</a>'
+    return (f'<a href="{ENROL}" class="btn btn-amber" data-cta="homebrew-{tag}-enroll">Book your seat</a>'
             f'<a href="__WA__" class="btn btn-wa" target="_blank" rel="noopener" data-cta="homebrew-{tag}-whatsapp">[[whatsapp]] Ask on WhatsApp</a>{pdf}')
 
 
@@ -83,7 +83,7 @@ def render():
   </div>
 </section>
 
-<section class="cta"><div class="wrap"><h2>One month. One beer you made yourself.</h2><p>Enrol now and we send you the batch dates. We reply within 24 hours.</p><div class="cta-pair" style="justify-content:center">{_ctas("bottom")}</div></div></section>
+<section class="cta"><div class="wrap"><h2>One month. One beer you made yourself.</h2><p>Book your seat and we send you the batch dates. We reply within 24 hours.</p><div class="cta-pair" style="justify-content:center">{_ctas("bottom")}</div></div></section>
 """
 
 
@@ -108,5 +108,5 @@ CARD = (f'<article class="card course-card reveal" data-type="online" data-subje
         f'<li>One beer brewed at home with a mentor</li><li>Fermentation, bottling and tasting</li></ul>\n'
         f'    <a href="{SLUG}" class="link-arrow" data-cta="homebrew-card-details">Full syllabus</a>\n'
         f'    <div class="foot"><span class="price">{FEE}</span><a href="{ENROL}" class="btn btn-ghost" style="padding:.55rem 1.1rem" '
-        f'data-cta="homebrew-card-enroll" aria-label="Enrol in {NAME}">Enrol</a></div>\n'
+        f'data-cta="homebrew-card-enroll" aria-label="Book a seat in {NAME}">Book a seat</a></div>\n'
         f'  </div>\n</article>')

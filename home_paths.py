@@ -5,17 +5,15 @@ arrive (hero), choose a path (this), check proof (stories), understand the cost 
 Fees come from the course records, so a card can never show a different fee from the course page.
 """
 import pages_a
-import starters_page
 import home_brew_page
 
 _BY_NAME = {c["name"]: c for c in pages_a.COURSE_DATA}
-_EXTRA = {starters_page.NAME: (starters_page.SLUG, starters_page.FEE),
-          home_brew_page.NAME: (home_brew_page.SLUG, home_brew_page.FEE)}
+_EXTRA = {home_brew_page.NAME: (home_brew_page.SLUG, home_brew_page.FEE)}
 
 PATHS = [
     ("beer", "Beer lovers", "I want to know what is in my glass",
      "Taste with a method, name what you smell and buy better beer and whisky.",
-     ["Beer for Starters", "Sensory Evaluation", "Whisky Appreciation"]),
+     ["Sensory Evaluation", "Whisky Appreciation", "Non-Alcoholic Beer"]),
     ("flask", "Future brewers", "I want to brew, at home or for a living",
      "Learn the science and the brew day, then go deeper into fermentation and quality.",
      ["Brewing Fundamentals", "Advanced Brewing Science", "1 Month Home Brewing Course"]),

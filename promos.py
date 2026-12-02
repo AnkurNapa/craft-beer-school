@@ -4,10 +4,8 @@ Change an offer here and rebuild; nothing else needs touching."""
 
 CITIES = "Pune, Delhi, Gurugram and Bengaluru"
 
-import starters_page
-
+# Beer for Starters (₹199) withdrawn 2 Dec 2026 at Ankur's request.
 OFFERS = [
-    starters_page.OFFER,
     dict(key="wset",
          banner="Exam soon? Last-minute WSET Level 1 Beer prep, in person.",
          link="Enrol now",

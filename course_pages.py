@@ -31,7 +31,7 @@ LOGISTICS = [
 # overrides it with a "format" dict in DETAIL.
 COHORT = dict(batch="Max 20", batch_fact=("20", "Students per batch, at most"), when=("Sat-Sun", "12:00 to 2:00 PM IST"),
               lead="Two live sessions every weekend and one assignment a week.",
-              cta="Cohorts cap at 20. Enrol now or ask us on WhatsApp.", cap="Cohorts cap at 20 students.", logistics={})
+              cta="Cohorts cap at 20. Book your seat or ask us on WhatsApp.", cap="Cohorts cap at 20 students.", logistics={})
 
 
 def fmt(c):
@@ -432,7 +432,7 @@ DETAIL = {
         format=dict(sessions="One to one", batch="Just you", batch_fact=("1:1", "Every session is one to one"),
                     when=("Your time", "Sessions agreed with you"),
                     lead="One-to-one sessions at times that suit you, online or in person. One assignment a week.",
-                    cta="Every session is one to one. Enrol now or ask us on WhatsApp.", cap="Every session is one to one.",
+                    cta="Every session is one to one. Book your seat or ask us on WhatsApp.", cap="Every session is one to one.",
                     logistics={"Schedule": "One-to-one sessions at times agreed with you, online or in person in Pune, Delhi, Gurugram or Bengaluru.",
                                "Batch size": "Just you. Every session is one to one.",
                                "Beyond the screen": "Recommended winery visits, so you see how the wine is made."}),
@@ -706,7 +706,7 @@ def _week(i, title, topics, task):
 
 
 def _ctas(enrol, tag):
-    return (f'<a href="{enrol}" class="btn btn-amber" data-cta="course-{tag}-enroll">Enrol now</a>'
+    return (f'<a href="{enrol}" class="btn btn-amber" data-cta="course-{tag}-enroll">Book your seat</a>'
             f'<a href="__WA__" class="btn btn-wa" target="_blank" rel="noopener" data-cta="course-{tag}-whatsapp">[[whatsapp]] Ask on WhatsApp</a>')
 
 

@@ -1557,7 +1557,7 @@ section.guides-head{padding-block:clamp(2rem,4vw,3.5rem) .5rem}
 
 /* Home page fee board: every course fee up front, with the enquiry form beside it */
 .fee-board{background:#fbf3e2;border-block:1px solid #ead9b8}
-.fee-list{list-style:none;margin:1.4rem 0 0;padding:0;columns:1;max-height:34rem;overflow:auto;border-top:1px solid #ead9b8}
+.fee-list{list-style:none;margin:1.4rem 0 0;padding:0;border-top:1px solid #ead9b8}
 .fee-list li{display:grid;grid-template-columns:1fr auto auto;gap:.9rem;align-items:baseline;padding:.6rem .2rem;border-bottom:1px solid #ead9b8}
 .fee-list a{color:var(--navy);font-weight:600;text-decoration:none}
 .fee-list a:hover{color:#9a5f08}
@@ -1642,3 +1642,36 @@ footer.site{border-top:1px solid #efe9de;background:var(--paper)!important}
 .foot-bottom a{color:inherit}
 @media (max-width:980px){.foot-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+/* Rule 3 broken on purpose: article titles run long, so they sit at 48/32 instead of the 72/40 hero size */
+.post-title{font-size:48px;line-height:1.08}
+@media (max-width:680px){.post-title{font-size:32px}}
+/* Alignment (2 Dec 2026): every section starts on the same left edge as the menu and the band above it */
+.hero-copy{padding:0 clamp(1.5rem,3vw,2.5rem) 0 0}
+@media (max-width:860px){.hero-copy{padding:0}}
+.hero{padding-block:clamp(2rem,4vw,3.5rem)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+/* Alignment audit (2 Dec 2026): text in cards follows the page's left edge; phone rows stack instead of squeezing */
+.course-card{text-align:left}
+.course-card .card-body{align-items:stretch}
+.course-card .card-body ul{padding-left:0;list-style:none}
+.course-card .foot{align-items:flex-start}
+.course-card .top{justify-content:flex-start}
+.offset-img::before{inset:12px 0 -12px 12px}
+@media (max-width:680px){
+  .offset-img::before{inset:8px 0 -8px 8px}
+  .hero-cta .btn,.abs-band .btn,.foot-book .btn,.path-card .btn,.cta .btn{width:100%;justify-content:center}
+  .hero-cta,.foot-book .cta-pair,.cta .cta-pair{flex-direction:column;align-items:stretch}
+  .track-list li{flex-direction:column;align-items:flex-start;gap:.15rem}
+  .track-list span{white-space:normal}
+  .fee-list li{grid-template-columns:1fr auto;grid-template-areas:"name fee" "dur fee";row-gap:.1rem}
+  .fee-list a{grid-area:name}
+  .fee-list span{grid-area:dur}
+  .fee-list b{grid-area:fee;align-self:center}
+  .foot-grid li{font-size:16px}
+}
+.grid-3:has(.quote){align-items:start}
+@media (max-width:680px){.abs-band .wrap>div:last-child,.foot-book .cta-pair{width:100%}}
+/* Cards whose footer holds a button plus links: wrap cleanly, button never squeezed */
+.card .foot{flex-wrap:wrap;gap:.6rem 1.2rem}
+.card .foot .btn{white-space:nowrap}
+@media (max-width:680px){.card .foot:has(.btn+.link-arrow){flex-direction:column;align-items:flex-start}.card .foot:has(.btn+.link-arrow) .btn{width:100%;justify-content:center}}

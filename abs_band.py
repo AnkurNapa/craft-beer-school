@@ -1,7 +1,6 @@
-"""Advanced Brewing Science poster band on the home page, in the slot the Beer for Starters band uses.
+"""Advanced Brewing Science poster band on the home page and above the first course group on courses.html.
 
-It hides the Beer for Starters band below it until UNTIL. After that a date check removes
-this band and the Starters band comes back by itself.
+A date check hides it after UNTIL.
 """
 import pages_a
 
@@ -13,7 +12,7 @@ ENROL = pages_a.enroll_href(NAME)
 
 HOME_BAND = f"""
 <section class="abs-band" aria-label="{NAME}" style="padding-block:0;background:#f7f3ea;border-bottom:1px solid #e3dccb">
-  <style>.abs-band:not(.abs-over)+.okt-band{{display:none}}.abs-band.abs-over{{display:none}}</style>
+  <style>.abs-band.abs-over{{display:none}}</style>
   <script>if(new Date()>=new Date('{UNTIL}'))document.currentScript.parentNode.classList.add('abs-over')</script>
   <div class="wrap" style="display:flex;align-items:center;gap:clamp(1rem,3vw,2.5rem);flex-wrap:wrap;padding-block:clamp(1.4rem,3vw,2.2rem)">
     <a href="{SLUG}" data-cta="home-abs-poster" style="flex:0 1 280px;max-width:100%;display:block">

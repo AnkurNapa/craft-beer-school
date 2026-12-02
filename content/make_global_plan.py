@@ -18,7 +18,8 @@ COURSE = {
     "TM": "taproom-marketing-and-community-course.html", "NT": "naming-and-trademarks-for-drinks-brands-course.html",
     "PBI": "power-bi-and-tableau-for-breweries-course.html", "CD": "craft-distilling-course.html",
     "SS": "style-specialization-course.html", "WSET": "wset-beer-course.html",
-    "BFS": "beer-for-starters-online-course.html", "HS": "hard-seltzer-course.html", "KOM": "kombucha-course.html",
+    "BFS": "sensory-evaluation-course.html",  # Beer for Starters withdrawn 2 Dec 2026
+    "HS": "hard-seltzer-course.html", "KOM": "kombucha-course.html",
     "ESG": "esg-in-craft-brewing-course.html",
     "CONS": "contact.html?course=Brewery%20consultancy#enroll",
     "CORP": "contact.html?course=Corporate%20training#enroll",
